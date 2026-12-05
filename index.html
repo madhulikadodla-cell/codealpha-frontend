@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A curated collection of photographs exploring nature, architecture, wildlife, travel, and technology."
+    />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>Stillframe — A visual journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#gallery">Skip to gallery</a>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Stillframe home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="26" rx="8" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="12" cy="12" r="3" fill="currentColor" />
+            <path d="m6 24 7-7 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>stillframe<span class="brand-period">.</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#gallery">Explore</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link nav-contact" href="#footer">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A visual journal · Est. 2024</p>
+          <h1 id="hero-title">A little more<br />wonder, <em>everywhere.</em></h1>
+          <p class="hero-description">
+            A collection of places, details, and fleeting moments that make us pause and look a little closer.
+          </p>
+          <a class="button button-dark" href="#gallery">
+            Explore the collection
+            <span class="button-arrow" aria-hidden="true">↓</span>
+          </a>
+          <div class="hero-note">
+            <span class="note-dash"></span>
+            <span>Curated for the curious</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Sunlight over a mountain lake">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=88"
+            alt="A mountain reflected in a still alpine lake at sunset"
+            fetchpriority="high"
+          />
+          <div class="hero-image-label">
+            <span class="label-dot"></span>
+            <span>Dolomites, Italy</span>
+            <span class="label-separator">—</span>
+            <span>46° 24' N</span>
+          </div>
+          <div class="hero-index" aria-hidden="true">01 <span>/</span> 05</div>
+        </div>
+        <div class="hero-bottom">
+          <span>Scroll to discover</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+          <span class="hero-bottom-right">Stories in every frame</span>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> The collection</p>
+            <h2 id="gallery-title">Frames worth <em>keeping.</em></h2>
+          </div>
+          <p class="section-intro">A few favorite corners of the world, collected in one place.</p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter images by category">
+            <button class="filter-button is-active" type="button" data-category="All" aria-pressed="true">All <span data-count="All"></span></button>
+            <button class="filter-button" type="button" data-category="Nature" aria-pressed="false">Nature <span data-count="Nature"></span></button>
+            <button class="filter-button" type="button" data-category="Architecture" aria-pressed="false">Architecture <span data-count="Architecture"></span></button>
+            <button class="filter-button" type="button" data-category="Animals" aria-pressed="false">Animals <span data-count="Animals"></span></button>
+            <button class="filter-button" type="button" data-category="Travel" aria-pressed="false">Travel <span data-count="Travel"></span></button>
+            <button class="filter-button" type="button" data-category="Technology" aria-pressed="false">Technology <span data-count="Technology"></span></button>
+          </div>
+          <label class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5" />
+              <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="visually-hidden">Search images</span>
+            <input id="gallery-search" type="search" placeholder="Search the collection" autocomplete="off" />
+            <button class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          </label>
+        </div>
+
+        <div class="results-meta" aria-live="polite">
+          <p><span id="results-count">0</span> photographs</p>
+          <p class="results-hint">Select a frame to take a closer look <span aria-hidden="true">↗</span></p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h3>No frames found</h3>
+          <p>Try a different search or choose another category.</p>
+          <button class="text-button" type="button" id="reset-gallery">Show all photographs <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-mark" aria-hidden="true">S.</div>
+        <div class="about-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A note on looking</p>
+          <h2>“The ordinary becomes extraordinary when we give it our <em>attention.</em>”</h2>
+          <p>Stillframe is a small, ever-growing visual journal. A reminder to slow down, stay curious, and notice the beauty tucked into the everyday.</p>
+        </div>
+        <div class="about-side">
+          <span class="about-side-line"></span>
+          <span>Made for moments<br />between moments.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#" aria-label="Stillframe home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="3" width="26" height="26" rx="8" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+              <path d="m6 24 7-7 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>stillframe<span class="brand-period">.</span></span>
+        </a>
+        <div class="footer-note">
+          <p>Stay curious. Keep looking.</p>
+        </div>
+        <p class="footer-contact">Contact <span>+91 XXXX-XXX-XXX</span></p>
+        <div class="social-links" aria-label="Social links">
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">ig <span aria-hidden="true">↗</span></a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer" aria-label="Pinterest">p <span aria-hidden="true">↗</span></a>
+          <a href="mailto:hello@stillframe.example" aria-label="Email Stillframe">mail <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> Stillframe Studio</span>
+        <span>Replace the sample contact number before publishing.</span>
+        <a href="#top" class="footer-top-link">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+      <span aria-hidden="true">↑</span>
+    </button>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image"><span aria-hidden="true">←</span></button>
+      <div class="lightbox-content">
+        <div class="lightbox-image-wrap">
+          <img class="lightbox-image" src="" alt="" />
+          <span class="lightbox-loading" aria-hidden="true"></span>
+        </div>
+        <div class="lightbox-caption">
+          <div>
+            <p class="lightbox-category"></p>
+            <h2 class="lightbox-title"></h2>
+            <p class="lightbox-location"></p>
+          </div>
+          <p class="lightbox-counter" aria-live="polite"></p>
+        </div>
+      </div>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image"><span aria-hidden="true">→</span></button>
+      <p class="lightbox-help">Use <kbd>←</kbd> <kbd>→</kbd> to navigate <span>·</span> <kbd>esc</kbd> to close</p>
+    </div>
+  </body>
+</html>
